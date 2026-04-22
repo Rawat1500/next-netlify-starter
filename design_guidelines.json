@@ -1,0 +1,108 @@
+{
+  "project_name": "Case Pilot",
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "rationale": "As a Government SaaS portal for Noida Authority, the design must prioritize authority, clarity, and function-first usability. The Swiss & High-Contrast archetype ensures maximum legibility for dense legal documents in both English and Hindi, complying with WCAG 2.1 Level AA.",
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "primary": "#002FA7",
+    "primary_hover": "#00227A",
+    "secondary": "#0F172A",
+    "accent_red": "#D9381E",
+    "accent_yellow": "#FBBF24",
+    "text_primary": "#020617",
+    "text_secondary": "#475569",
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "font_family_heading": "'Mukta', sans-serif",
+    "font_family_body": "'Hind', sans-serif",
+    "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter leading-none font-extrabold text-[#020617]",
+    "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight font-bold text-[#020617]",
+    "h3": "text-xl sm:text-2xl tracking-tight leading-snug font-semibold text-[#0F172A]",
+    "body": "text-base leading-relaxed font-normal text-[#475569]",
+    "label": "text-xs tracking-[0.2em] uppercase font-bold text-[#475569]",
+    "notes": "Mukta and Hind are chosen for their exceptional Devanagari script support, which is critical for the Hindi language UI. Never use Inter, Roboto, or Space Grotesk."
+  },
+  "spacing_and_layout": {
+    "marketing_page": {
+      "grid": "Mode A: Tetris Grid (grid-cols-1 md:grid-cols-8 lg:grid-cols-12)",
+      "gap": "gap-8 to gap-12",
+      "padding": "Generous (p-12, p-16, p-24)",
+      "strategy": "Asymmetry and visual tension. Use large typography and distinct bento boxes."
+    },
+    "dashboard_and_workspace": {
+      "grid": "Mode B: Control Room Grid (grid-cols-1 md:grid-cols-3 lg:grid-cols-4)",
+      "gap": "gap-4 or gap-6",
+      "padding": "p-4 to p-6",
+      "strategy": "Dense, highly utilitarian. Every pixel utilized. Use h-full for children."
+    },
+    "container_rules": "Any container with a border MUST have internal padding (p-6 or p-8) to prevent text collision."
+  },
+  "surfaces": {
+    "header": {
+      "style": "Crystal Glass",
+      "classes": "backdrop-blur-xl bg-white/80 border-b border-slate-200 shadow-sm z-50",
+      "rules": "Never use fully transparent headers. Must have background to ensure nav links are readable over content."
+    },
+    "dashboard_cards": {
+      "style": "Technical/Flat",
+      "default": "bg-white border border-slate-200 rounded-md shadow-none",
+      "hover": "hover:-translate-y-1 hover:shadow-lg hover:border-slate-300 transition-all duration-200"
+    },
+    "tables_and_data": {
+      "style": "Grid Borders",
+      "classes": "border-collapse border-r border-b border-slate-200"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#002FA7] text-white hover:bg-[#00227A] focus:ring-2 focus:ring-[#002FA7] focus:ring-offset-2",
+      "secondary": "bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0] hover:bg-[#E2E8F0]",
+      "rules": "Never use Teal or Purple for CTAs. Explicitly set hover text color."
+    },
+    "strategy": {
+      "marketing": "Pure HTML + Tailwind CSS. Raw div/section/span for asymmetry.",
+      "dashboard": "Shadcn/UI heavily customized (Tables, Calendars, Select, Dialogs). Go cardless where possible, sharp or max 8px border-radius."
+    }
+  },
+  "animations": {
+    "interactions": "Micro-interactions for feedback. transition: transform 0.2s ease, opacity 0.2s ease.",
+    "stagger": "Use staggered entrance animations for case lists and data rows.",
+    "accessibility": "Respect prefers-reduced-motion."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Clean, line-based, highly legible. Suitable for dense dashboards."
+  },
+  "media_and_images": {
+    "rules": "Do not use placeholder URLs. Always use proper alt text for accessibility.",
+    "image_urls": {
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1721352794721-9a2f91f8dcbd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBjb3VydCUyMGp1c3RpY2UlMjBzY2FsZXxlbnwwfHx8fDE3NzY4NzI4MjJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Statue of lady justice holding a sword and a scale. Use in the landing page hero section. CRITICAL: Add bg-white/30 or bg-white/40 overlay to ensure text contrast.",
+        "category": "hero"
+      },
+      "records_background": {
+        "url": "https://images.unsplash.com/photo-1468779036391-52341f60b55d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwzfHxsZWdhbCUyMGRvY3VtZW50cyUyMHN0YWNrJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzc2ODcyODIyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "A stack of thick folders. Use as a background for the 'Noida Villages Records' section or as an empty state for cases.",
+        "category": "background"
+      }
+    }
+  },
+  "accessibility_and_testing": {
+    "contrast": "Minimum 4.5:1 for normal text. Use Text Shadow if placing text over images.",
+    "testing_attributes": "All interactive and key informational elements MUST include a data-testid attribute (e.g., data-testid='login-google-btn', data-testid='generate-narrative-btn').",
+    "language": "Set html lang attribute dynamically. Ensure Devanagari renders correctly."
+  },
+  "instructions_to_main_agent": [
+    "Load 'Mukta' and 'Hind' from Google Fonts in index.css or index.html for reliable Hindi/Devanagari rendering.",
+    "Build the Landing Page using raw HTML/Tailwind with a 'Tetris Grid' layout. Include a 'Subscription tiers' placeholder and Google Login CTA.",
+    "Build the Case Management Dashboard using Shadcn UI. Use the 'Control Room' grid for dense layout.",
+    "Implement the 'AI Narrative Builder' as a split-pane interface: Case Context on the left, AI generated Hindi/English point-wise response on the right.",
+    "Ensure the UI provides a language toggle (English / Hindi).",
+    "Avoid using Shadcn's Card everywhere; use 'Grid Borders' or cardless styles for heavy data like the Policies/Minutes repository.",
+    "Ensure all buttons, tabs, and forms have strict data-testid attributes attached."
+  ]
+}
